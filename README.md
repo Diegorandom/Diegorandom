@@ -3,11 +3,24 @@
 I build audio plugins in C++/JUCE, and the agentic tooling that develops and ships them.
 
 **Founder of [Casa Occidente](https://casaoccidente.com)** — three commercial plugins for
-macOS and Windows (AU + VST3), notarized, signed, and shipped. 13,000 users in the first year.
+macOS and Windows (AU + VST3), notarized, signed, and shipped. The latest is RPro2 Ultimate
+Dynamics 3.0.0, a lookahead limiter and dynamics processor with a 3D visualizer. 13,000 users
+in the first year. Authorized AAX developer; the first AAX release is in progress.
 
 Most of my production code is closed source, so this profile is a **route map rather than a
 mirror**: the product is downloadable, the numbers are measured, and the engineering judgment
 lives in the repositories below.
+
+## What I can do for a plugin line
+
+- **Core review**: architecture, parameter and state handling, threading, and the boundary
+  between the audio thread and everything else.
+- **DSP**: dynamics, sliding-window peak detection, lookahead and latency compensation, metering.
+- **Builds and release**: macOS signing and notarization, Windows builds, installers. Authorized
+  AAX developer, first AAX release in progress.
+- **Licensing and activation**: the LicenseGate system and the bulk tooling behind it.
+- **Agentic development**: an agent harness with scoped tool surfaces, verification, and a rule
+  that the agent proposes and the backend validates.
 
 ## What I'm building right now
 
@@ -52,7 +65,8 @@ afterthought.
 
 ## Numbers I can defend
 
-- **< 1.5 % CPU per instance**, with negligible added latency, measured on the audio thread.
+- **~0.74 % of one core per instance** with the editor closed, and **~3.4 %** with the editor
+  open, animating the 3D visualizer. Sample traces on the Release standalone, 48 kHz / 512 samples.
 - **Reported latency fixed at 5 ms — 240 samples at 48 kHz.** Always the maximum: automating a
   lookahead would force the host to re-sync the timeline, so every user pays the maximum even at
   the smallest setting. Over-reporting is the safe direction.
@@ -115,4 +129,4 @@ Generating options is cheap now. Everything below is about the part that isn't.
 
 ## Elsewhere
 
-[LinkedIn](https://www.linkedin.com/in/diegortega/) · diegortegaimi@gmail.com
+[LinkedIn](https://www.linkedin.com/in/diegortega/) · diegortegaimi@gmail.com · open to remote contract work
